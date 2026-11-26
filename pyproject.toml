@@ -1,0 +1,43 @@
+[build-system]
+requires = ["hatchling>=1.27,<2"]
+build-backend = "hatchling.build"
+
+[project]
+name = "ysbrowser-sdk"
+version = "0.11.17"
+description = "YSbrowser 同步与异步 Python SDK，支持上下文配置、代理、诊断和模型鼠标轨迹"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = ["patchright==1.64.2", "numpy>=1.26,<3", "onnxruntime>=1.17,<2", "py7zr>=1.1,<2"]
+classifiers = [
+  "Development Status :: 3 - Alpha",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3 :: Only",
+  "Operating System :: Microsoft :: Windows",
+  "Operating System :: POSIX :: Linux",
+  "Framework :: AsyncIO",
+  "Typing :: Typed",
+]
+
+[project.urls]
+Documentation = "https://yuese-code.github.io/YSbrowser/sdk/0.11.17/README.html"
+Homepage = "https://github.com/yuese-code/ysbrowser-sdk"
+Source = "https://github.com/yuese-code/ysbrowser-sdk"
+Issues = "https://github.com/yuese-code/ysbrowser-sdk/issues"
+Browser = "https://github.com/yuese-code/YSbrowser/releases"
+
+[project.optional-dependencies]
+dev = ["pytest>=8,<10", "build>=1.2,<2", "twine>=7,<8", "psutil>=6,<8"]
+
+[project.scripts]
+ysbrowser-sdk = "ysbrowser_sdk.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/ysbrowser_sdk"]
+
+[tool.hatch.build.targets.sdist]
+include = ["/src", "/tests", "/examples", "/tools", "/docs", "/README.md", "/pyproject.toml"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = ["integration: requires the YSbrowser custom executable"]

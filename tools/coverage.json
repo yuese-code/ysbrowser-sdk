@@ -1,0 +1,366 @@
+{
+  "YSBrowser": {
+    "constructor": "(executable_path: 'str | Path | None' = None, *, headless: 'bool' = False, server_gpu_profile: 'str | None' = None, media_router: 'bool' = True, context_gpu: 'bool' = True, server_gpu_backend: 'str | None' = None, default_proxy: 'ProxyConfig | Direct | None' = None, args: 'list[str] | None' = None, cdp_port: 'int | None' = None, portable_user_data: 'bool' = False)",
+    "fields": [],
+    "members": {
+      "capabilities": "property",
+      "cdp_endpoint": "property",
+      "close": "(self) -> 'None'",
+      "close_context": "(self, name: 'str') -> 'None'",
+      "contexts": "property",
+      "diagnostics": "(self) -> 'dict[str, Any]'",
+      "get_context": "(self, name: 'str') -> 'YSContext'",
+      "new_context": "(self, *, name: 'str | None' = None, fingerprint: 'FingerprintProfile | None' = None, proxy: 'ProxyConfig | Direct | None' = None, check: 'ProxyCheck | None' = None, no_viewport: 'bool | None' = None, config: 'ContextConfig | None' = None, options: 'ContextOptions | None' = None, adblock: 'AdblockConfig | None' = None, storage_state: 'dict[str, Any] | str | Path | None' = None) -> 'YSContext'",
+      "on_disconnected": "(self, callback: 'Any') -> 'None'",
+      "raw": "property",
+      "start": "(self) -> 'YSBrowser'"
+    }
+  },
+  "YSContext": {
+    "constructor": "(owner: 'YSBrowser', raw: 'BrowserContext', context_id: 'str', name: 'str')",
+    "fields": [],
+    "members": {
+      "capture_diagnostics": "(self, directory: 'str | Path', *, page=None, screenshot: 'bool' = True, full_page: 'bool' = False, stop_trace: 'bool' = True, max_pages: 'int' = 5, timeout_ms: 'float' = 5000) -> 'dict'",
+      "check_proxy": "(self, check_url: 'str', *, expected_exit_ip: 'str | None' = None, timeout_ms: 'int' = 10000) -> 'ProxyHealthResult'",
+      "close": "(self) -> 'None'",
+      "diagnostics": "(self) -> 'dict[str, Any]'",
+      "export_config": "(self, path: 'str | Path | None' = None, *, include_proxy_credentials: 'bool' = False, include_sensitive_options: 'bool' = False) -> 'dict[str, Any]'",
+      "fingerprint_status": "(self) -> 'dict[str, Any]'",
+      "mouse": "(self, page: 'Page', *, model: 'TrajectoryModel | str | Path | None' = None, viewport: 'tuple[float, float] | None' = None, **model_options) -> 'TrajectoryMouse'",
+      "new_page": "(self) -> 'Page'",
+      "options": "property",
+      "proxy_status": "(self) -> 'ProxyStatus'",
+      "restore_storage_state": "(self, state: 'dict[str, Any] | str | Path') -> 'None'",
+      "save_storage_state": "(self, path: 'str | Path | None' = None, *, indexed_db: 'bool' = True) -> 'dict[str, Any]'",
+      "set_fingerprint": "(self, profile: 'FingerprintProfile') -> 'None'",
+      "set_proxy": "(self, proxy: 'ProxyConfig | Direct', *, check: 'ProxyCheck | None' = None, mode: 'str' = 'drain', drain_timeout_ms: 'int | None' = None) -> 'ProxyStatus'",
+      "start_diagnostics": "(self, *, include_messages: 'bool' = False, max_events: 'int' = 100, trace: 'bool' = False, runtime_events: 'bool' = True) -> 'None'",
+      "stop_diagnostics": "(self) -> 'None'",
+      "set_adblock": "(self, config: 'AdblockConfig') -> 'dict[str, Any]'",
+      "adblock_status": "(self) -> 'dict[str, Any]'"
+    }
+  },
+  "ContextConfig": {
+    "constructor": "(fingerprint: 'FingerprintProfile' = <factory>, proxy: 'ProxyConfig | Direct' = <factory>, no_viewport: 'bool' = True, options: 'ContextOptions' = <factory>, adblock: 'AdblockConfig | None' = None) -> None",
+    "fields": [
+      "fingerprint",
+      "proxy",
+      "no_viewport",
+      "options",
+      "adblock"
+    ],
+    "members": {
+      "from_dict": "(data: 'dict[str, Any]', *, proxy_username: 'str | None' = None, proxy_password: 'str | None' = None, options: 'ContextOptions | None' = None) -> 'ContextConfig'",
+      "load": "(path: 'str | Path', *, proxy_username: 'str | None' = None, proxy_password: 'str | None' = None, options: 'ContextOptions | None' = None) -> 'ContextConfig'",
+      "save": "(self, path: 'str | Path', *, include_proxy_credentials: 'bool' = False, include_sensitive_options: 'bool' = False) -> 'None'",
+      "to_dict": "(self, *, include_proxy_credentials: 'bool' = False, include_sensitive_options: 'bool' = False) -> 'dict[str, Any]'"
+    }
+  },
+  "BrowserCapabilities": {
+    "constructor": "(protocol_version: 'str', features: 'tuple[str, ...]', gpu_profiles: 'tuple[str, ...]', fingerprint_fields: 'tuple[str, ...]', context_gpu_available: 'bool', check_timeout_min_ms: 'int', check_timeout_max_ms: 'int', check_body_max_bytes: 'int') -> None",
+    "fields": [
+      "protocol_version",
+      "features",
+      "gpu_profiles",
+      "fingerprint_fields",
+      "context_gpu_available",
+      "check_timeout_min_ms",
+      "check_timeout_max_ms",
+      "check_body_max_bytes"
+    ],
+    "members": {
+      "from_cdp": "(value: 'dict[str, Any]') -> 'BrowserCapabilities'",
+      "supports": "(self, feature: 'str') -> 'bool'",
+      "to_dict": "(self) -> 'dict[str, Any]'"
+    }
+  },
+  "ProxyHealthResult": {
+    "constructor": "(ok: 'bool', kind: 'str', check_id: 'str', generation: 'str', stale: 'bool', checked_at: 'float', elapsed_ms: 'float', exit_ip: 'str | None' = None, http_status: 'int | None' = None, network_error: 'str | None' = None) -> None",
+    "fields": [
+      "ok",
+      "kind",
+      "check_id",
+      "generation",
+      "stale",
+      "checked_at",
+      "elapsed_ms",
+      "exit_ip",
+      "http_status",
+      "network_error"
+    ],
+    "members": {
+      "from_cdp": "(value: 'dict[str, Any]') -> 'ProxyHealthResult'",
+      "to_dict": "(self) -> 'dict[str, Any]'"
+    }
+  },
+  "Direct": {
+    "constructor": "() -> None",
+    "fields": [],
+    "members": {
+      "to_cdp": "(self) -> 'dict[str, Any]'"
+    }
+  },
+  "FingerprintProfile": {
+    "constructor": "(fpseed: 'str | None' = None, audio_seed: 'str | None' = None, canvas_seed: 'str | None' = None, webgl_seed: 'str | None' = None, webgl_profile: 'str | None' = None, server_gpu_profile: 'str | None' = None, font_seed: 'str | None' = None, speech_seed: 'str | None' = None, screen_seed: 'str | None' = None, cpu_cores: 'int | None' = None, device_memory: 'float | None' = None, timezone: 'str | None' = None, language: 'str | None' = None, accept_language: 'str | None' = None, platform_version: 'str | None' = None, chrome_version: 'str | None' = None, geolocation: 'str | None' = None, web_rtc_ip_policy: 'str | None' = None) -> None",
+    "fields": [
+      "fpseed",
+      "audio_seed",
+      "canvas_seed",
+      "webgl_seed",
+      "webgl_profile",
+      "server_gpu_profile",
+      "font_seed",
+      "speech_seed",
+      "screen_seed",
+      "cpu_cores",
+      "device_memory",
+      "timezone",
+      "language",
+      "accept_language",
+      "platform_version",
+      "chrome_version",
+      "geolocation",
+      "web_rtc_ip_policy"
+    ],
+    "members": {
+      "to_cdp": "(self) -> 'dict[str, Any]'"
+    }
+  },
+  "ProxyCheck": {
+    "constructor": "(check_url: 'str', expected_exit_ip: 'str | None' = None, timeout_ms: 'int' = 10000, rollback_on_failure: 'bool' = True) -> None",
+    "fields": [
+      "check_url",
+      "expected_exit_ip",
+      "timeout_ms",
+      "rollback_on_failure"
+    ],
+    "members": {
+      "to_cdp": "(self) -> 'dict[str, Any]'"
+    }
+  },
+  "ProxyConfig": {
+    "constructor": "(server: 'str', username: 'str | None' = None, password: 'str | None' = None, bypass_list: 'str | None' = None) -> None",
+    "fields": [
+      "server",
+      "username",
+      "password",
+      "bypass_list"
+    ],
+    "members": {
+      "to_cdp": "(self) -> 'dict[str, Any]'"
+    }
+  },
+  "ProxyStatus": {
+    "constructor": "(mode: 'str', check_state: 'str', context_id: 'str', auth_configured: 'bool', runtime_override: 'bool', last_exit_ip: 'str | None', last_http_status: 'int | None', last_rollback: 'bool | None', proxy_server: 'str', check_url: 'str | None', generation: 'str | None' = None, health_check_in_progress: 'bool' = False, health: 'ProxyHealthResult | None' = None, last_error_kind: 'str | None' = None, last_network_error: 'str | None' = None, switch_in_progress: 'bool' = False) -> None",
+    "fields": [
+      "mode",
+      "check_state",
+      "context_id",
+      "auth_configured",
+      "runtime_override",
+      "last_exit_ip",
+      "last_http_status",
+      "last_rollback",
+      "proxy_server",
+      "check_url",
+      "generation",
+      "health_check_in_progress",
+      "health",
+      "last_error_kind",
+      "last_network_error",
+      "switch_in_progress"
+    ],
+    "members": {
+      "from_cdp": "(status: 'dict[str, Any]') -> 'ProxyStatus'",
+      "to_dict": "(self) -> 'dict[str, Any]'"
+    }
+  },
+  "SDKError": {
+    "constructor": "(code: 'str', stage: 'str', message: 'str', *, context_id: 'str | None' = None, details: 'dict[str, Any] | None' = None, original_error: 'Exception | None' = None)",
+    "fields": [],
+    "members": {
+      "to_dict": "(self) -> 'dict[str, Any]'"
+    }
+  },
+  "ConfigurationError": {
+    "constructor": "(message: 'str')",
+    "fields": [],
+    "members": {
+      "to_dict": "(self) -> 'dict[str, Any]'"
+    }
+  },
+  "CompatibilityError": {
+    "constructor": "(code: 'str', stage: 'str', message: 'str', *, context_id: 'str | None' = None, details: 'dict[str, Any] | None' = None, original_error: 'Exception | None' = None)",
+    "fields": [],
+    "members": {
+      "to_dict": "(self) -> 'dict[str, Any]'"
+    }
+  },
+  "FingerprintLockedError": {
+    "constructor": "(code: 'str', stage: 'str', message: 'str', *, context_id: 'str | None' = None, details: 'dict[str, Any] | None' = None, original_error: 'Exception | None' = None)",
+    "fields": [],
+    "members": {
+      "to_dict": "(self) -> 'dict[str, Any]'"
+    }
+  },
+  "ProxyCheckError": {
+    "constructor": "(code: 'str', stage: 'str', message: 'str', *, context_id: 'str | None' = None, details: 'dict[str, Any] | None' = None, original_error: 'Exception | None' = None)",
+    "fields": [],
+    "members": {
+      "to_dict": "(self) -> 'dict[str, Any]'"
+    }
+  },
+  "TrajectoryMouse": {
+    "constructor": "(page, model: 'TrajectoryModel | str | Path | None' = None, *, viewport=None, **model_options)",
+    "fields": [],
+    "members": {
+      "click": "(self, x, y, *, seed=None, duration_s=None, button='left', hold_ms=None)",
+      "click_element": "(self, locator, *, offset=None, seed=None, duration_s=None, button='left', hold_ms=None, timeout_ms=30000)",
+      "dblclick": "(self, x, y, *, seed=None, duration_s=None, button='left', hold_ms=None, interval_ms=80)",
+      "down": "(self, *, button='left')",
+      "drag_between": "(self, x1, y1, x2, y2, *, duration_s=None, seed=None, button='left', press_delay_ms=40, release_delay_ms=40)",
+      "drag_by": "(self, dx, dy=0, *, duration_s=None, seed=None, button='left', press_delay_ms=40, release_delay_ms=40)",
+      "drag_element": "(self, locator, dx, dy=0, *, start_offset=None, duration_s=None, seed=None, button='left', press_delay_ms=40, release_delay_ms=40, timeout_ms=30000)",
+      "drag_element_to": "(self, locator, target, *, start_offset=None, target_offset=None, duration_s=None, seed=None, button='left', press_delay_ms=40, release_delay_ms=40, timeout_ms=30000)",
+      "drag_to": "(self, x, y, *, duration_s=None, seed=None, button='left', press_delay_ms=40, release_delay_ms=40)",
+      "hover": "(self, x, y, **kwargs)",
+      "hover_element": "(self, locator, **kwargs)",
+      "move": "(self, x, y, *, seed=None, duration_s=None)",
+      "move_between": "(self, x1, y1, x2, y2, *, seed=None, duration_s=None)",
+      "move_by": "(self, dx, dy=0, *, seed=None, duration_s=None)",
+      "move_to": "(self, x, y, **kwargs)",
+      "move_to_element": "(self, locator, *, offset=None, seed=None, duration_s=None, timeout_ms=30000)",
+      "position": "property",
+      "pressed_buttons": "property",
+      "synchronize": "(self, x, y)",
+      "up": "(self, *, button='left')",
+      "wheel": "(self, delta_x=0, delta_y=0)"
+    }
+  },
+  "TrajectoryModel": {
+    "constructor": "(path: 'str | Path | None' = None, *, steps: 'int' = 24, threads: 'int' = 2, drag_source: 'str' = 'auto', move_source: 'str' = 'bogazici', click_source: 'str' = 'bogazici', allow_extrapolation: 'bool' = False)",
+    "fields": [],
+    "members": {
+      "domain": "property",
+      "generate": "(self, request: 'MotionRequest', *, viewport=None) -> 'MotionPlan'",
+      "generate_single_trajectory": "(self, end_x, **kwargs) -> 'dict'",
+      "model_id": "property",
+      "sample_click_hold": "(self, *, button='left', seed=None)"
+    }
+  },
+  "MotionPlan": {
+    "constructor": "(points: 'list[list[float]]', source: 'str', attempts: 'int', model_id: 'str', warnings: 'list[str]', data_source: 'str' = '', task: 'str' = '', predicted_cadence_s: 'float | None' = None) -> None",
+    "fields": [
+      "points",
+      "source",
+      "attempts",
+      "model_id",
+      "warnings",
+      "data_source",
+      "task",
+      "predicted_cadence_s"
+    ],
+    "members": {}
+  },
+  "MotionRequest": {
+    "constructor": "(start: tuple[float, float], end: tuple[float, float], action: str = 'move', duration_s: float | None = None, seed: int | None = None) -> None",
+    "fields": [
+      "start",
+      "end",
+      "action",
+      "duration_s",
+      "seed"
+    ],
+    "members": {}
+  },
+  "MotionExecution": {
+    "constructor": "(plan: 'MotionPlan', dispatched_points: 'int', skipped_points: 'int', elapsed_s: 'float', max_lateness_s: 'float') -> None",
+    "fields": [
+      "plan",
+      "dispatched_points",
+      "skipped_points",
+      "elapsed_s",
+      "max_lateness_s"
+    ],
+    "members": {}
+  },
+  "ContextOptions": {
+    "constructor": "(viewport: 'dict[str, int] | None' = None, accept_downloads: 'bool | None' = None, base_url: 'str | None' = None, ignore_https_errors: 'bool | None' = None, http_credentials: 'dict[str, Any] | None' = None, client_certificates: 'list[dict[str, Any]] | None' = None, extra_http_headers: 'dict[str, str] | None' = None, permissions: 'list[str] | None' = None, record_video_dir: 'str | Path | None' = None, record_video_size: 'dict[str, int] | None' = None, record_video_fps: 'int | None' = None, record_har_path: 'str | Path | None' = None, record_har_content: 'str | None' = None, record_har_mode: 'str | None' = None, record_har_omit_content: 'bool | None' = None, record_har_url_filter: 'str | None' = None, service_workers: 'str | None' = None, java_script_enabled: 'bool | None' = None, offline: 'bool | None' = None, color_scheme: 'str | None' = None, reduced_motion: 'str | None' = None, forced_colors: 'str | None' = None, contrast: 'str | None' = None, device_scale_factor: 'float | None' = None, default_timeout_ms: 'float | None' = None, navigation_timeout_ms: 'float | None' = None) -> None",
+    "fields": [
+      "viewport",
+      "accept_downloads",
+      "base_url",
+      "ignore_https_errors",
+      "http_credentials",
+      "client_certificates",
+      "extra_http_headers",
+      "permissions",
+      "record_video_dir",
+      "record_video_size",
+      "record_video_fps",
+      "record_har_path",
+      "record_har_content",
+      "record_har_mode",
+      "record_har_omit_content",
+      "record_har_url_filter",
+      "service_workers",
+      "java_script_enabled",
+      "offline",
+      "color_scheme",
+      "reduced_motion",
+      "forced_colors",
+      "contrast",
+      "device_scale_factor",
+      "default_timeout_ms",
+      "navigation_timeout_ms"
+    ],
+    "members": {
+      "from_dict": "(data: 'dict[str, Any]', *, overrides: 'ContextOptions | None' = None) -> 'ContextOptions'",
+      "to_dict": "(self, *, include_sensitive: 'bool' = False) -> 'dict[str, Any]'",
+      "to_native": "(self) -> 'dict[str, Any]'"
+    }
+  },
+  "MultitaskMouseModel": {
+    "constructor": "(path=None, *, steps=24, threads=2)",
+    "fields": [],
+    "members": {
+      "generate": "(self, dx, dy=0, *, task='drag', source=None, duration_s=None, seed=None, allow_extrapolation=False, n_points=None)",
+      "generate_single_trajectory": "(self, end_x, **kwargs)",
+      "model_id": "property",
+      "sample_click_hold": "(self, *, button='left', source='bogazici', seed=None)"
+    }
+  },
+  "TrajectoryPrediction": {
+    "constructor": "(trajectory: list, model_id: str, task: str, source: str, duration_s: float, predicted_cadence_s: float, warnings: list, attempts: int, engine: str = 'conditional_flow_matching_transformer') -> None",
+    "fields": [
+      "trajectory",
+      "model_id",
+      "task",
+      "source",
+      "duration_s",
+      "predicted_cadence_s",
+      "warnings",
+      "attempts",
+      "engine"
+    ],
+    "members": {}
+  },
+  "AdblockConfig": {
+    "constructor": "(mode: 'str' = 'disabled', lists: 'tuple[str, ...]' = ('easylist', 'easyprivacy'), custom_urls: 'tuple[str, ...]' = (), cache_dir: 'str | None' = None, max_age_hours: 'float' = 24, offline: 'bool' = False, allow_stale: 'bool' = True, rule_scope: 'str' = 'all', cosmetic: 'bool' = True, scriptlets: 'bool' = True) -> None",
+    "fields": [
+      "mode",
+      "lists",
+      "custom_urls",
+      "cache_dir",
+      "max_age_hours",
+      "offline",
+      "allow_stale",
+      "rule_scope",
+      "cosmetic",
+      "scriptlets"
+    ],
+    "members": {
+      "to_dict": "(self) -> 'dict'"
+    }
+  }
+}
