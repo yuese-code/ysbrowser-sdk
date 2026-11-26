@@ -7,6 +7,8 @@ name = "ysbrowser-sdk"
 version = "0.11.17"
 description = "YSbrowser 同步与异步 Python SDK，支持上下文配置、代理、诊断和模型鼠标轨迹"
 readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE", "docs/licenses/*"]
 requires-python = ">=3.10"
 dependencies = ["patchright==1.64.2", "numpy>=1.26,<3", "onnxruntime>=1.17,<2", "py7zr>=1.1,<2"]
 classifiers = [
@@ -36,7 +38,7 @@ ysbrowser-sdk = "ysbrowser_sdk.cli:main"
 packages = ["src/ysbrowser_sdk"]
 
 [tool.hatch.build.targets.sdist]
-include = ["/src", "/tests", "/examples", "/tools", "/docs", "/README.md", "/pyproject.toml"]
+include = ["/src", "/tests", "/examples", "/tools", "/docs", "/LICENSE", "/README.md", "/pyproject.toml"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

@@ -4,6 +4,8 @@
 
 配套 YSbrowser 定制浏览器的 Python 自动化库，支持 Windows 和 Linux，提供同步与异步接口、浏览器上下文配置、代理、登录状态保存、模型鼠标轨迹和诊断功能。
 
+SDK 自研代码采用 [MIT 许可证](LICENSE)。第三方组件遵循各自的许可证，详见[随包许可声明](docs/licenses/)。浏览器发行包的适用条款见[浏览器许可说明](https://github.com/yuese-code/YSbrowser#浏览器许可)。
+
 **SDK 0.11.17 配套 YSbrowser 6.15。** [浏览器发行包](https://github.com/yuese-code/YSbrowser/releases/tag/6.15) · [PyPI 软件包](https://pypi.org/project/ysbrowser-sdk/0.11.17/) · [双节点 Python 示例](examples/browserscan/) · [SDK 问题反馈](https://github.com/yuese-code/ysbrowser-sdk/issues)
 
 - [完整使用手册（含代码高亮与全文搜索）](https://yuese-code.github.io/YSbrowser/sdk/0.11.17/README.html)
