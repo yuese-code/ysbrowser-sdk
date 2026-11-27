@@ -1,34 +1,47 @@
-# YSbrowser SDK 0.11.17
+<div align="center">
 
-[![PyPI downloads](https://api.pepy.tech/badge/ysbrowser-sdk)](https://pepy.tech/projects/ysbrowser-sdk)
+<h1>YSbrowser Python SDK</h1>
+<p>用 Python 启动 YSbrowser、管理浏览器上下文和保存登录状态。支持同步与异步调用。</p>
 
-配套 YSbrowser 定制浏览器的 Python 自动化库，支持 Windows 和 Linux，提供同步与异步接口、浏览器上下文配置、代理、登录状态保存、模型鼠标轨迹和诊断功能。
+[![PyPI](https://img.shields.io/pypi/v/ysbrowser-sdk?label=PyPI&style=flat-square)](https://pypi.org/project/ysbrowser-sdk/)
+[![下载量](https://img.shields.io/pepy/dt/ysbrowser-sdk?label=Downloads&style=flat-square)](https://pepy.tech/projects/ysbrowser-sdk)
+[![MIT](https://img.shields.io/badge/license-MIT-blue?style=flat-square)](LICENSE)
 
-SDK 自研代码采用 [MIT 许可证](LICENSE)。第三方组件遵循各自的许可证，详见[随包许可声明](docs/licenses/)。浏览器发行包的适用条款见[浏览器许可说明](https://github.com/yuese-code/YSbrowser#浏览器许可)。
+[快速开始](#快速开始) · [完整手册](https://yuese-code.github.io/YSbrowser/sdk/0.11.17/README.html) · [浏览器发行包](https://github.com/yuese-code/YSbrowser/releases/tag/6.15) · [问题反馈](https://github.com/yuese-code/ysbrowser-sdk/issues)
 
-**SDK 0.11.17 配套 YSbrowser 6.15。** [浏览器发行包](https://github.com/yuese-code/YSbrowser/releases/tag/6.15) · [PyPI 软件包](https://pypi.org/project/ysbrowser-sdk/0.11.17/) · [双节点 Python 示例](examples/browserscan/) · [SDK 问题反馈](https://github.com/yuese-code/ysbrowser-sdk/issues)
+</div>
 
-- [完整使用手册（含代码高亮与全文搜索）](https://yuese-code.github.io/YSbrowser/sdk/0.11.17/README.html)
-- [drag_element 的全部参数和返回结构](https://yuese-code.github.io/YSbrowser/sdk/0.11.17/drag-element.html)
-- [广告过滤三模式、按需订阅和 Context 配置](https://yuese-code.github.io/YSbrowser/sdk/0.11.17/adblock.html)
+## 快速开始
 
-## WebRTC 出口策略
+SDK **0.11.17** 配套浏览器 **6.15**，需要 Python **3.10+**。在同一个 Python 环境和工作目录中依次运行以下命令。第一条安装 SDK，第二条下载浏览器并校验 SHA-256。
 
-为 Context 同时配置 `proxy=ProxyConfig(...)` 和 `fingerprint=FingerprintProfile(web_rtc_ip_policy="proxy")` 后，ICE 仅使用可用代理路径。代理不可用时停止。`"disabled"` 关闭 ICE 联网，保留 `RTCPeerConnection` 和 SDP。省略策略时，WebRTC 可能直连。[SDK 配置与示例](https://yuese-code.github.io/YSbrowser/sdk/0.11.17/proxy.html#webrtc-出口策略)
+```shell
+python -m pip install ysbrowser-sdk==0.11.17
+python -m ysbrowser_sdk install
+```
+
+运行以下脚本，终端应输出 `浏览器已启动`。
+
+```python
+from ysbrowser_sdk.sync_api import YSBrowser
+
+with YSBrowser(headless=True) as browser:
+    page = browser.new_context().new_page()
+    page.set_content("<h1>浏览器已启动</h1>")
+    print(page.get_by_role("heading").inner_text())
+```
+
+| 使用场景 | 文档 |
+| --- | --- |
+| 在 Windows 或 Linux 上安装，使用已有浏览器 | [平台与安装说明](#安装) |
+| 用 `async with` 启动浏览器 | [异步示例](https://yuese-code.github.io/YSbrowser/sdk/0.11.17/installation.html) |
+| 保存账号状态，迁移用户资料 | [便携用户数据](#便携用户数据) |
+| 配置广告过滤、订阅列表和上下文 | [广告过滤手册](https://yuese-code.github.io/YSbrowser/sdk/0.11.17/adblock.html) |
+| 点击、拖动和读取操作结果 | [鼠标操作](#鼠标操作) · [拖动参数](https://yuese-code.github.io/YSbrowser/sdk/0.11.17/drag-element.html) |
 
 ## 安装
 
-需要 Python 3.10 或更高版本。在运行脚本的同一个 Python 环境安装：
-
-```shell
-python -m pip install --upgrade ysbrowser-sdk
-```
-
-Windows / Linux 均可运行以下命令，从 GitHub 最新 Release 的清单选择与当前 SDK 版本匹配的平台包：Windows 下载 `chrome.7z`，Linux 下载 Ubuntu 24.04 x86_64 AppImage。下载前核对清单中的 SDK 版本，下载后校验 SHA-256。
-
-```shell
-python -m ysbrowser_sdk install
-```
+Windows 下载 `chrome.7z`，Linux 下载 Ubuntu 24.04 x86_64 AppImage。安装器会检查发行清单中的 SDK 版本，并在下载后校验 SHA-256。
 
 当 GitHub 最新 Release 尚未提供与当前 SDK 配套的浏览器时，安装器会在下载浏览器前报告 `BROWSER_RELEASE_MISMATCH`。本地已编译的浏览器可以直接通过 `YSBrowser(executable_path=...)` 启动。
 
@@ -115,3 +128,13 @@ YSbrowser --user-data-dir="./profiles/profile-01" --portable-user-data
 ```
 
 Linux 将目录替换为本机路径。已有资料需先在原环境完成迁移；此参数不能恢复原本已无法解密的数据。整个目录包含登录凭据，请妥善保管。
+
+## WebRTC 出口策略
+
+为 Context 同时配置 `proxy=ProxyConfig(...)` 和 `fingerprint=FingerprintProfile(web_rtc_ip_policy="proxy")` 后，ICE 仅使用可用代理路径。代理不可用时停止。`"disabled"` 关闭 ICE 联网，保留 `RTCPeerConnection` 和 SDP。省略策略时，WebRTC 可能直连。[SDK 配置与示例](https://yuese-code.github.io/YSbrowser/sdk/0.11.17/proxy.html#webrtc-出口策略)
+
+## 示例与许可
+
+[双节点 Python 示例](examples/browserscan/)
+
+SDK 自研代码采用 [MIT 许可证](LICENSE)。第三方组件遵循各自的许可证，详见[随包许可声明](docs/licenses/)。浏览器发行包的适用条款见[浏览器许可说明](https://github.com/yuese-code/YSbrowser#浏览器许可)。
