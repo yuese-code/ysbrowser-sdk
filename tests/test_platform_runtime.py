@@ -20,7 +20,7 @@ def test_same_sdk_selects_native_host_backends(monkeypatch,tmp_path,platform,exp
    with pytest.raises(ConfigurationError):cls(executable,server_gpu_backend=backend)
 
 def test_runtime_reports_installed_sdk_version_and_actual_platform():
- info=runtime.runtime_info();assert info['sdk_version']==__version__=='0.11.17'
+ info=runtime.runtime_info();assert info['sdk_version']==__version__=='0.11.18'
  assert info['validated_platform']==('Windows' if sys.platform=='win32' else 'Linux')
 
 def test_unsupported_platform_is_explicit(monkeypatch):

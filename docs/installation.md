@@ -8,7 +8,7 @@
 | --- | --- |
 | 操作系统 | Windows、Linux |
 | Python | 3.10+ |
-| Python 包 | `ysbrowser-sdk` 0.11.17，导入名称 `ysbrowser_sdk` |
+| Python 包 | `ysbrowser-sdk` 0.11.18，导入名称 `ysbrowser_sdk` |
 | 配套依赖 | Patchright Python 1.64.2，内置 driver 1.64.1；不要单独升级 |
 | 浏览器 | 与当前 SDK 原生协议匹配的 YSbrowser，所需能力见[浏览器与 Context](browser-context.md) |
 | 浏览器文件 | 通过安装命令下载，或手动提供浏览器文件；同时保留目录内的依赖文件 |
@@ -33,7 +33,7 @@ python -m pip install --upgrade ysbrowser-sdk
 
 当前默认包针对 Ubuntu 24.04；包含字体、语言资源和主要用户态库，系统仍需提供图形驱动、
 显示/音频服务。若 Ubuntu AppArmor 限制浏览器用户命名空间，按
-[6.15 发布使用说明](https://github.com/yuese-code/YSbrowser/releases/tag/6.15) 配置外置沙箱辅助程序，
+[6.16 发布使用说明](https://github.com/yuese-code/YSbrowser/releases/tag/6.16) 配置外置沙箱辅助程序，
 不建议用 `--no-sandbox`。无 FUSE 环境可使用 AppImage 的解包运行功能。
 
 Linux GPU 改动尚未覆盖所有路径。不同物理显卡、驱动和图形后端的验证数据仍不足，本次以软件渲染验收为主。
@@ -315,7 +315,7 @@ python -m ysbrowser_sdk info
 
 ```json
 {
-  "sdk_version": "0.11.17",
+  "sdk_version": "0.11.18",
   "patchright_version": "1.64.2",
   "driver_version": "1.64.1",
   "adapter_id": "patchright-python-1.64.2-driver-1.64.1",

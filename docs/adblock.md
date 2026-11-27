@@ -1,6 +1,6 @@
 # 广告与跟踪请求过滤
 
-需要包含原生广告过滤接口的 YSbrowser 构建。SDK 0.11.17 的新 Context 与 `AdblockConfig()` 默认使用 Disabled（关闭），不会自动下载过滤规则。需要拦截时显式传入 `mode="standard"` 或 `mode="aggressive"`。启动时核对浏览器的原生协议。
+需要包含原生广告过滤接口的 YSbrowser 构建。SDK 0.11.18 的新 Context 与 `AdblockConfig()` 默认使用 Disabled（关闭），不会自动下载过滤规则。需要拦截时显式传入 `mode="standard"` 或 `mode="aggressive"`。启动时核对浏览器的原生协议。
 
 ```python
 from ysbrowser_sdk.sync_api import YSBrowser, AdblockConfig, filter_catalog

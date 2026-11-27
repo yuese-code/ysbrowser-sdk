@@ -7,16 +7,16 @@
 [![下载量](https://img.shields.io/pepy/dt/ysbrowser-sdk?label=Downloads&style=flat-square)](https://pepy.tech/projects/ysbrowser-sdk)
 [![MIT](https://img.shields.io/badge/license-MIT-blue?style=flat-square)](LICENSE)
 
-[快速开始](#快速开始) · [完整手册](https://yuese-code.github.io/YSbrowser/sdk/0.11.17/README.html) · [浏览器发行包](https://github.com/yuese-code/YSbrowser/releases/tag/6.15) · [问题反馈](https://github.com/yuese-code/ysbrowser-sdk/issues)
+[快速开始](#快速开始) · [完整手册](https://yuese-code.github.io/YSbrowser/sdk/0.11.18/README.html) · [浏览器发行包](https://github.com/yuese-code/YSbrowser/releases/tag/6.16) · [问题反馈](https://github.com/yuese-code/ysbrowser-sdk/issues)
 
 </div>
 
 ## 快速开始
 
-SDK **0.11.17** 配套浏览器 **6.15**，需要 Python **3.10+**。在同一个 Python 环境和工作目录中依次运行以下命令。第一条安装 SDK，第二条下载浏览器并校验 SHA-256。
+SDK **0.11.18** 配套浏览器 **6.16**，需要 Python **3.10+**。在同一个 Python 环境和工作目录中依次运行以下命令。第一条安装 SDK，第二条下载浏览器并校验 SHA-256。
 
 ```shell
-python -m pip install ysbrowser-sdk==0.11.17
+python -m pip install ysbrowser-sdk==0.11.18
 python -m ysbrowser_sdk install
 ```
 
@@ -34,10 +34,10 @@ with YSBrowser(headless=True) as browser:
 | 使用场景 | 文档 |
 | --- | --- |
 | 在 Windows 或 Linux 上安装，使用已有浏览器 | [平台与安装说明](#安装) |
-| 用 `async with` 启动浏览器 | [异步示例](https://yuese-code.github.io/YSbrowser/sdk/0.11.17/installation.html) |
+| 用 `async with` 启动浏览器 | [异步示例](https://yuese-code.github.io/YSbrowser/sdk/0.11.18/installation.html) |
 | 保存账号状态，迁移用户资料 | [便携用户数据](#便携用户数据) |
-| 配置广告过滤、订阅列表和上下文 | [广告过滤手册](https://yuese-code.github.io/YSbrowser/sdk/0.11.17/adblock.html) |
-| 点击、拖动和读取操作结果 | [鼠标操作](#鼠标操作) · [拖动参数](https://yuese-code.github.io/YSbrowser/sdk/0.11.17/drag-element.html) |
+| 配置广告过滤、订阅列表和上下文 | [广告过滤手册](https://yuese-code.github.io/YSbrowser/sdk/0.11.18/adblock.html) |
+| 点击、拖动和读取操作结果 | [鼠标操作](#鼠标操作) · [拖动参数](https://yuese-code.github.io/YSbrowser/sdk/0.11.18/drag-element.html) |
 
 ## 安装
 
@@ -47,7 +47,7 @@ Windows 下载 `chrome.7z`，Linux 下载 Ubuntu 24.04 x86_64 AppImage。安装�
 
 浏览器默认安装到当前目录的 `./browsers`，下载压缩包在解压完成后删除。随后在同一工作目录运行自动化脚本。需要其他版本时，可通过 `--url` 指定压缩包直链。
 
-Linux 默认下载 AppImage，无需配置下载地址。也可设置 `YSBROWSER_LINUX_BROWSER_URL` 或 `--url` 覆盖。安装器赋予执行权限并记录入口，不会在安装期间执行下载的文件。SDK 与 AppImage 必须在同一个 Linux/WSL 环境运行；当前默认 Linux 包面向 Ubuntu 24.04 x86_64，要求 AVX2、FMA、F16C。Linux GPU 改动尚未覆盖所有路径。不同物理显卡、驱动和图形后端的验证数据仍不足，本次以软件渲染验收为主。 Ubuntu AppArmor 沙箱处理见 [6.15 发布说明](https://github.com/yuese-code/YSbrowser/releases/tag/6.15)。
+Linux 默认下载 AppImage，无需配置下载地址。也可设置 `YSBROWSER_LINUX_BROWSER_URL` 或 `--url` 覆盖。安装器赋予执行权限并记录入口，不会在安装期间执行下载的文件。SDK 与 AppImage 必须在同一个 Linux/WSL 环境运行；当前默认 Linux 包面向 Ubuntu 24.04 x86_64，要求 AVX2、FMA、F16C。Linux GPU 改动尚未覆盖所有路径。不同物理显卡、驱动和图形后端的验证数据仍不足，本次以软件渲染验收为主。 Ubuntu AppArmor 沙箱处理见 [6.16 发布说明](https://github.com/yuese-code/YSbrowser/releases/tag/6.16)。
 
 Python 包不包含浏览器，依赖 Patchright 1.64.2、NumPy 和 ONNX Runtime；鼠标模型推理不需要 PyTorch。请勿单独升级固定版本的 Patchright。
 
@@ -70,7 +70,7 @@ with YSBrowser(headless=False) as browser:
     print(result.plan.model_id, result.plan.data_source)
 ```
 
-异步代码从 `ysbrowser_sdk.async_api` 导入，使用 `async with`，并在异步操作前加 `await`。完整示例见[使用手册](https://yuese-code.github.io/YSbrowser/sdk/0.11.17/installation.html)。
+异步代码从 `ysbrowser_sdk.async_api` 导入，使用 `async with`，并在异步操作前加 `await`。完整示例见[使用手册](https://yuese-code.github.io/YSbrowser/sdk/0.11.18/installation.html)。
 
 ## Windows 与 Linux 配置
 
@@ -103,11 +103,11 @@ Linux 需要安装 Chromium 所需的共享库、字体和沙箱运行依赖。�
 
 模型操作通过 `context.mouse(page)` 调用；`page.mouse` 和定位器仍按 Patchright 原生接口使用。
 
-- [鼠标完整接口](https://yuese-code.github.io/YSbrowser/sdk/0.11.17/mouse.html)
-- [上下文与代理](https://yuese-code.github.io/YSbrowser/sdk/0.11.17/proxy.html)
-- [上下文参数及诊断](https://yuese-code.github.io/YSbrowser/sdk/0.11.17/context-options.html)
-- [从 A 点到 B 点的可运行示例](https://yuese-code.github.io/YSbrowser/sdk/0.11.17/examples/mouse_between.py)
-- [拖动示例](https://yuese-code.github.io/YSbrowser/sdk/0.11.17/examples/mouse_drag.py)
+- [鼠标完整接口](https://yuese-code.github.io/YSbrowser/sdk/0.11.18/mouse.html)
+- [上下文与代理](https://yuese-code.github.io/YSbrowser/sdk/0.11.18/proxy.html)
+- [上下文参数及诊断](https://yuese-code.github.io/YSbrowser/sdk/0.11.18/context-options.html)
+- [从 A 点到 B 点的可运行示例](https://yuese-code.github.io/YSbrowser/sdk/0.11.18/examples/mouse_between.py)
+- [拖动示例](https://yuese-code.github.io/YSbrowser/sdk/0.11.18/examples/mouse_drag.py)
 
 
 ## 便携用户数据
@@ -131,7 +131,7 @@ Linux 将目录替换为本机路径。已有资料需先在原环境完成迁�
 
 ## WebRTC 出口策略
 
-为 Context 同时配置 `proxy=ProxyConfig(...)` 和 `fingerprint=FingerprintProfile(web_rtc_ip_policy="proxy")` 后，ICE 仅使用可用代理路径。代理不可用时停止。`"disabled"` 关闭 ICE 联网，保留 `RTCPeerConnection` 和 SDP。省略策略时，WebRTC 可能直连。[SDK 配置与示例](https://yuese-code.github.io/YSbrowser/sdk/0.11.17/proxy.html#webrtc-出口策略)
+为 Context 同时配置 `proxy=ProxyConfig(...)` 和 `fingerprint=FingerprintProfile(web_rtc_ip_policy="proxy")` 后，ICE 仅使用可用代理路径。代理不可用时停止。`"disabled"` 关闭 ICE 联网，保留 `RTCPeerConnection` 和 SDP。省略策略时，WebRTC 可能直连。[SDK 配置与示例](https://yuese-code.github.io/YSbrowser/sdk/0.11.18/proxy.html#webrtc-出口策略)
 
 ## 示例与许可
 

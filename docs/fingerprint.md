@@ -79,7 +79,7 @@ native_canvas = FingerprintProfile(fpseed="account-001", canvas_seed="")
 
 需要自行安装的资源请在安装后重新启动浏览器。这两个参数不会安装系统资源；请在创建页面前配置所需参数。服务器播放声音还需要可用的音频输出设备。
 
-SDK 0.11.17 会核验当前浏览器的原生协议。测试本地构建时，使用 `YSBrowser(executable_path=...)` 指定路径，并检查浏览器报告的能力是否支持所需参数。
+SDK 0.11.18 会核验当前浏览器的原生协议。测试本地构建时，使用 `YSBrowser(executable_path=...)` 指定路径，并检查浏览器报告的能力是否支持所需参数。
 
 ## set_fingerprint 与 fingerprint_status
 

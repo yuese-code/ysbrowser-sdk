@@ -25,7 +25,7 @@ with YSBrowser() as browser:
 
 ## WebRTC 出口策略
 
-在创建 Context 时用 `FingerprintProfile(web_rtc_ip_policy=...)` 选择策略，用 `proxy=ProxyConfig(...)` 指定这个 Context 的代理。策略适用于与 SDK 0.11.17 配套的浏览器构建。
+在创建 Context 时用 `FingerprintProfile(web_rtc_ip_policy=...)` 选择策略，用 `proxy=ProxyConfig(...)` 指定这个 Context 的代理。策略适用于与 SDK 0.11.18 配套的浏览器构建。
 
 | `web_rtc_ip_policy` | ICE 的行为 | 页面可观测到的结果 |
 | --- | --- | --- |

@@ -1,4 +1,4 @@
-# YSbrowser SDK 0.11.17 使用手册
+# YSbrowser SDK 0.11.18 使用手册
 
 YSbrowser SDK 是配套 YSbrowser 定制浏览器的 Python 自动化库。提供同步与异步接口、独立 Context 指纹与代理、代理出口检查、配置与登录状态保存、轨迹鼠标和诊断文件。页面、定位器、网络拦截等操作使用返回的 Patchright 原生对象。
 
@@ -65,4 +65,4 @@ with YSBrowser() as browser:
 
 用 `YSBrowser` 创建浏览器，用 `browser.new_context()` 设置指纹和代理，再通过 `context.new_page()` 取得原生 Page。已有 `page.locator(...)`、`page.goto(...)`、`page.route(...)` 等代码可以继续使用。轨迹鼠标通过 `context.mouse(page)` 调用；它不会自动替换 `page.mouse` 或 `locator.click()`。
 
-本文面向 SDK 0.11.17、Patchright Python 1.64.2 / driver 1.64.1。其他版本请使用对应版本说明。文中网站域名、账号和环境变量值均为示例，访问实际站点时替换为自己的配置。
+本文面向 SDK 0.11.18、Patchright Python 1.64.2 / driver 1.64.1。其他版本请使用对应版本说明。文中网站域名、账号和环境变量值均为示例，访问实际站点时替换为自己的配置。
